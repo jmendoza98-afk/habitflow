@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { COLORS } from '../data/habits'
 import styles from './AddHabitForm.module.css'
 
-const EMOJIS = ['🏃', '📚', '🧘', '💧', '📵', '🥗', '💪', '✍️', '🎯', '🎨', '🎵', '🛌', '🚴', '🧠', '💊']
-const DAYS   = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const EMOJIS = [
+  '🏃', '📚', '🧘', '💧', '📵', '🥗', '💪', '✍️',
+  '🎯', '🎨', '🎵', '🛌', '🚴', '🧠', '💊',
+]
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const empty = {
   name: '',
@@ -40,8 +43,8 @@ export function AddHabitForm({ onAdd, onClose }) {
 
   function handleSubmit(e) {
     e.preventDefault()
-    if (!form.name.trim()) return setError('Give your habit a name.')
-    if (!form.scheduledDays.length) return setError('Pick at least one day.')
+    if (!form.name.trim()) return setError('Add a name for your habit to continue.')
+    if (!form.scheduledDays.length) return setError('Choose at least one day for your habit.')
     onAdd(form)
     setForm(empty)
     onClose()
@@ -52,14 +55,21 @@ export function AddHabitForm({ onAdd, onClose }) {
       <div className={styles.modal} style={{ '--color': selectedColor?.hex }}>
 
         <div className={styles.header}>
-          <h2 className={styles.title}>New Habit</h2>
-          <button className={styles.close} onClick={onClose}>✕</button>
+          <h2 className={styles.title}>Create a new habit</h2>
+          <button
+            type="button"
+            className={styles.close}
+            onClick={onClose}
+            aria-label="Close form"
+          >
+            ✕
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} className={styles.form}>
 
           <div className={styles.field}>
-            <label className={styles.label}>Icon</label>
+            <label className={styles.label}>Choose an icon</label>
             <div className={styles.emojis}>
               {EMOJIS.map(e => (
                 <button
@@ -75,27 +85,27 @@ export function AddHabitForm({ onAdd, onClose }) {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Name</label>
+            <label className={styles.label}>What would you like to work on?</label>
             <input
               className={styles.input}
-              placeholder="e.g. Morning Run"
+              placeholder="e.g. Go for a morning run"
               value={form.name}
               onChange={e => update('name', e.target.value)}
             />
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Description (optional)</label>
+            <label className={styles.label}>Add a note (optional)</label>
             <input
               className={styles.input}
-              placeholder="e.g. 30 minutes outside"
+              placeholder="e.g. Spend 30 minutes outside"
               value={form.description}
               onChange={e => update('description', e.target.value)}
             />
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Days</label>
+            <label className={styles.label}>Which days work for you?</label>
             <div className={styles.days}>
               {DAYS.map(day => (
                 <button
@@ -103,6 +113,7 @@ export function AddHabitForm({ onAdd, onClose }) {
                   type="button"
                   className={`${styles.dayBtn} ${form.scheduledDays.includes(day) ? styles.dayActive : ''}`}
                   onClick={() => toggleDay(day)}
+                  aria-pressed={form.scheduledDays.includes(day)}
                 >
                   {day}
                 </button>
@@ -111,7 +122,7 @@ export function AddHabitForm({ onAdd, onClose }) {
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Color</label>
+            <label className={styles.label}>Choose a color</label>
             <div className={styles.colors}>
               {COLORS.map(c => (
                 <button
@@ -128,7 +139,7 @@ export function AddHabitForm({ onAdd, onClose }) {
 
           {error && <p className={styles.error}>{error}</p>}
 
-          <button type="submit" className={styles.submit}>Add Habit</button>
+          <button type="submit" className={styles.submit}>Create habit</button>
 
         </form>
       </div>

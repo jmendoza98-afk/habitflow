@@ -35,6 +35,68 @@ function getBestStreak(heatmap) {
   return best
 }
 
+function StatPill({ label, value, color }) {
+  return (
+    <div className={styles.stat} style={{ background: `${color}18`, borderColor: `${color}33` }}>
+      <span className={styles.statVal} style={{ color }}>{value}</span>
+      <span className={styles.statLabel}>{label}</span>
+    </div>
+  )
+}
+
+function Heatmap({ weeks, color }) {
+  return (
+    <div className={styles.heatmapSection}>
+      <span className={styles.heatmapTitle}>Your last 90 days</span>
+      <div className={styles.heatmap}>
+        {weeks.map((week, wi) => (
+          <div key={wi} className={styles.week}>
+            {week.map((day, di) => (
+              <div
+                key={di}
+                className={`${styles.cell} ${day.done ? styles.cellDone : ''}`}
+                style={day.done ? { background: color } : {}}
+                title={`${day.date} — ${day.done ? '✓' : '✗'}`}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className={styles.heatmapLegend}>
+        <span>Less</span>
+        <div className={styles.legendDots}>
+          {['06', '44', '88', 'ff'].map(op => (
+            <div key={op} className={styles.legendDot} style={{ background: op === '06' ? 'rgba(255,255,255,0.06)' : `${color}${op}` }} />
+          ))}
+        </div>
+        <span>More</span>
+      </div>
+    </div>
+  )
+}
+
+function ScheduledDays({ days, color }) {
+  return (
+    <div className={styles.scheduledSection}>
+      <span className={styles.heatmapTitle}>Your routine</span>
+      <div className={styles.scheduledDays}>
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => {
+          const active = days.includes(day)
+          return (
+            <span
+              key={day}
+              className={`${styles.dayPill} ${active ? styles.dayActive : ''}`}
+              style={active ? { background: `${color}22`, color, borderColor: `${color}55` } : {}}
+            >
+              {day}
+            </span>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function HabitStats({ habit, onClose }) {
   const color   = COLOR_MAP[habit.color]
   const streak  = calcStreak(habit.completions)
@@ -59,65 +121,21 @@ export function HabitStats({ habit, onClose }) {
           <button className={styles.close} onClick={onClose}>✕</button>
         </div>
 
-        {/* 4 stat pills */}
         <div className={styles.stats}>
           {[
-            { label: 'Current Streak', val: streak },
-            { label: 'Best Streak',    val: best   },
-            { label: '30-Day Rate',    val: `${rate}%` },
-            { label: 'Total Days',     val: total  },
-          ].map(s => (
-            <div key={s.label} className={styles.stat} style={{ background: `${color.hex}18`, borderColor: `${color.hex}33` }}>
-              <span className={styles.statVal} style={{ color: color.hex }}>{s.val}</span>
-              <span className={styles.statLabel}>{s.label}</span>
-            </div>
+            { label: 'Your current streak', value: streak },
+            { label: 'Your longest streak', value: best },
+            { label: '30-day completion rate', value: `${rate}%` },
+            { label: 'Days completed', value: total },
+          ].map(stat => (
+            <StatPill key={stat.label} {...stat} color={color.hex} />
           ))}
         </div>
 
-        {/* 90 day heatmap */}
-        <div className={styles.heatmapSection}>
-          <span className={styles.heatmapTitle}>Last 90 Days</span>
-          <div className={styles.heatmap}>
-            {weeks.map((week, wi) => (
-              <div key={wi} className={styles.week}>
-                {week.map((day, di) => (
-                  <div
-                    key={di}
-                    className={`${styles.cell} ${day.done ? styles.cellDone : ''}`}
-                    style={day.done ? { background: color.hex } : {}}
-                    title={`${day.date} — ${day.done ? '✓' : '✗'}`}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className={styles.heatmapLegend}>
-            <span>Less</span>
-            <div className={styles.legendDots}>
-              {['06', '44', '88', 'ff'].map(op => (
-                <div key={op} className={styles.legendDot} style={{ background: op === '06' ? 'rgba(255,255,255,0.06)' : `${color.hex}${op}` }} />
-              ))}
-            </div>
-            <span>More</span>
-          </div>
-        </div>
+        <Heatmap weeks={weeks} color={color.hex} />
 
-        {/* scheduled days */}
         {habit.scheduledDays && (
-          <div className={styles.scheduledSection}>
-            <span className={styles.heatmapTitle}>Scheduled Days</span>
-            <div className={styles.scheduledDays}>
-              {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day => (
-                <span
-                  key={day}
-                  className={`${styles.dayPill} ${habit.scheduledDays.includes(day) ? styles.dayActive : ''}`}
-                  style={habit.scheduledDays.includes(day) ? { background: `${color.hex}22`, color: color.hex, borderColor: `${color.hex}55` } : {}}
-                >
-                  {day}
-                </span>
-              ))}
-            </div>
-          </div>
+          <ScheduledDays days={habit.scheduledDays} color={color.hex} />
         )}
 
       </div>
