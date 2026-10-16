@@ -6,10 +6,17 @@ const GRADIENT_COLORS = ['#8B5CF6', '#6366F1', '#3B82F6', '#14B8A6', '#22C55E', 
 
 export function WeekChart({ habits }) {
   const data = weekData(habits)
+  const maxHabits = Math.max(...data.map(day => day.total), 1)
+
+  const formatTooltip = (completed, _, { payload }) => {
+    const total = payload.total
+    const habitLabel = total === 1 ? 'habit' : 'habits'
+    return [`${completed} of ${total} ${habitLabel} completed`]
+  }
 
   return (
     <div className={styles.wrap}>
-      <span className={styles.title}>This Week</span>
+      <span className={styles.title}>Your week at a glance</span>
       <ResponsiveContainer width="100%" height={120}>
         <BarChart data={data} barSize={28}>
           <XAxis
@@ -18,7 +25,7 @@ export function WeekChart({ habits }) {
             axisLine={false}
             tickLine={false}
           />
-          <YAxis hide domain={[0, Math.max(...data.map(d => d.total), 1)]} />
+          <YAxis hide domain={[0, maxHabits]} />
           <Tooltip
             cursor={{ fill: 'rgba(255,255,255,0.03)' }}
             contentStyle={{
@@ -31,7 +38,7 @@ export function WeekChart({ habits }) {
             }}
             itemStyle={{ color: '#ffffff' }}
             labelStyle={{ color: '#a78bfa', fontWeight: 700 }}
-            formatter={(val, _, props) => [`${val} / ${props.payload.total} habits`]}
+            formatter={formatTooltip}
           />
           <Bar dataKey="count" radius={[6, 6, 0, 0]}>
             {data.map((entry, i) => (

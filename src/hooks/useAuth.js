@@ -24,26 +24,30 @@ function loadSession() {
   }
 }
 
+function hasEmptyCredentials(username, password) {
+  return !username.trim() || !password.trim()
+}
+
 export function useAuth() {
   const [currentUser, setCurrentUser] = useState(() => loadSession())
   const [error, setError] = useState('')
 
   function signup(username, password) {
     const users = loadUsers()
-    if (!username.trim() || !password.trim()) {
-      setError('Please fill in all fields.')
+    if (hasEmptyCredentials(username, password)) {
+      setError('Please enter a username and password.')
       return false
     }
     if (username.length < 3) {
-      setError('Username must be at least 3 characters.')
+      setError('Your username needs at least 3 characters.')
       return false
     }
     if (password.length < 6) {
-      setError('Password must be at least 6 characters.')
+      setError('Your password needs at least 6 characters.')
       return false
     }
     if (users[username]) {
-      setError('Username already taken.')
+      setError('That username is already in use. Try another one.')
       return false
     }
     users[username] = { username, password }
@@ -56,16 +60,16 @@ export function useAuth() {
 
   function login(username, password) {
     const users = loadUsers()
-    if (!username.trim() || !password.trim()) {
-      setError('Please fill in all fields.')
+    if (hasEmptyCredentials(username, password)) {
+      setError('Please enter a username and password.')
       return false
     }
     if (!users[username]) {
-      setError('No account found with that username.')
+      setError('We couldn’t find an account with that username.')
       return false
     }
     if (users[username].password !== password) {
-      setError('Incorrect password.')
+      setError('That password doesn’t look right. Please try again.')
       return false
     }
     localStorage.setItem(SESSION_KEY, username)

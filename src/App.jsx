@@ -44,15 +44,15 @@ export default function App() {
             <p className={styles.date}>{todayLabel}</p>
           </div>
           <div className={styles.headerRight}>
-            <span className={styles.welcome}>👋 {currentUser}</span>
-            <button className={styles.addBtn} onClick={() => setShowForm(true)}>+ New Habit</button>
-            <button className={styles.logoutBtn} onClick={logout}>Log out</button>
+            <span className={styles.welcome}>👋 Welcome, {currentUser}</span>
+            <button className={styles.addBtn} onClick={() => setShowForm(true)}>+ Add a habit</button>
+            <button className={styles.logoutBtn} onClick={logout}>Sign out</button>
           </div>
         </div>
 
         {allDone && (
           <div className={styles.banner}>
-            🎉 All habits complete for today — great work!
+            🎉 You checked off every habit today. Nice work!
           </div>
         )}
 
@@ -60,11 +60,11 @@ export default function App() {
           <div className={styles.ringWrap}>
             <ProgressRing pct={overallRate} completed={completedToday} total={totalHabits} />
             <div className={styles.ringLabel}>
-              <span className={styles.ringTitle}>Today's Progress</span>
+              <span className={styles.ringTitle}>Your progress today</span>
               <span className={styles.ringSub}>
-                {completedToday === 0 && "Let's get started!"}
-                {completedToday > 0 && completedToday < totalHabits && 'Keep it up!'}
-                {allDone && 'You crushed it! 🔥'}
+                {completedToday === 0 && 'Ready when you are.'}
+                {completedToday > 0 && completedToday < totalHabits && 'One step at a time—you’ve got this.'}
+                {allDone && 'You did it! 🔥'}
               </span>
             </div>
           </div>
@@ -76,8 +76,8 @@ export default function App() {
         {habits.length === 0 ? (
           <div className={styles.empty}>
             <span className={styles.emptyEmoji}>🌱</span>
-            <p>No habits yet — add your first one!</p>
-            <button className={styles.addBtn} onClick={() => setShowForm(true)}>+ New Habit</button>
+            <p>Your habit list is still empty. Add one to get started!</p>
+            <button className={styles.addBtn} onClick={() => setShowForm(true)}>+ Add a habit</button>
           </div>
         ) : (
           <div className={styles.grid}>

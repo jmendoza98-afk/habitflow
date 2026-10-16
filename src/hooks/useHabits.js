@@ -21,7 +21,7 @@ function getNextId(habits) {
   return habits.length > 0 ? Math.max(...habits.map(h => h.id)) + 1 : 1
 }
 
-// counts back from today until there's a missed day
+// Count how many days in a row this habit has been completed, starting today.
 export function calcStreak(completions) {
   let streak = 0
   const today = new Date()
@@ -35,14 +35,14 @@ export function calcStreak(completions) {
   return streak
 }
 
-// % of last 30 days completed
+// Calculate how often this habit was completed over the last 30 days.
 export function calcRate(completions) {
   const days = pastDays(30)
   const done = days.filter(d => completions[d]).length
   return Math.round((done / 30) * 100)
 }
 
-// data for the weekly bar chart — uses noon to avoid timezone edge cases
+// Prepare the week's chart data. Using noon helps prevent timezone mix-ups.
 export function weekData(habits) {
   return pastDays(7).map(date => {
     const d         = new Date(date + 'T12:00:00')
@@ -62,7 +62,7 @@ export function useHabits() {
   const now      = new Date()
   const todayDay = DAY_NAMES[now.getDay()]
 
-  // only habits scheduled for today show up on the main screen
+  // Keep the main screen focused on habits scheduled for today.
   const todayHabits = habits.filter(h =>
     !h.scheduledDays || h.scheduledDays.includes(todayDay)
   )
@@ -75,7 +75,7 @@ export function useHabits() {
     })
   }
 
-  // toggle any specific date — used by the clickable dots
+  // Let users tap a dot to mark a habit complete or undo it for any date.
   const toggleDay = useCallback((id, date) => {
     updateHabits(prev => prev.map(h => {
       if (h.id !== id) return h

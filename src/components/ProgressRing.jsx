@@ -1,21 +1,36 @@
 import styles from './ProgressRing.module.css'
 
 export function ProgressRing({ pct, completed, total }) {
-  const r   = 54
-  const circ = 2 * Math.PI * r
-  const dash = (pct / 100) * circ
+  const radius = 54
+  const circumference = 2 * Math.PI * radius
+  const progressLength = (pct / 100) * circumference
 
   return (
     <div className={styles.wrap}>
-      <svg width="130" height="130" viewBox="0 0 130 130">
-        <circle cx="65" cy="65" r={r} fill="none" stroke="#2a2a3a" strokeWidth="10" />
+      <svg
+        width="130"
+        height="130"
+        viewBox="0 0 130 130"
+        role="img"
+        aria-label={`${pct}% complete`}
+      >
         <circle
-          cx="65" cy="65" r={r}
+          cx="65"
+          cy="65"
+          r={radius}
+          fill="none"
+          stroke="#2a2a3a"
+          strokeWidth="10"
+        />
+        <circle
+          cx="65"
+          cy="65"
+          r={radius}
           fill="none"
           stroke="url(#ringGrad)"
           strokeWidth="10"
           strokeLinecap="round"
-          strokeDasharray={`${dash} ${circ}`}
+          strokeDasharray={`${progressLength} ${circumference}`}
           transform="rotate(-90 65 65)"
           style={{ transition: 'stroke-dasharray 0.6s ease' }}
         />
@@ -28,7 +43,7 @@ export function ProgressRing({ pct, completed, total }) {
       </svg>
       <div className={styles.center}>
         <span className={styles.pct}>{pct}%</span>
-        <span className={styles.sub}>{completed}/{total} done</span>
+        <span className={styles.sub}>{completed} of {total} completed</span>
       </div>
     </div>
   )
