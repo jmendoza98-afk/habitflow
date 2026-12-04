@@ -4,6 +4,8 @@ HabitFlow is a habit tracker I built with React. You make a list of habits, pick
 
 **Try it here:** https://habitflow-repbnbgwy-jonathans-projects-ecc9a6df.vercel.app/
 
+![Dashboard](Screenshots/dashboard.png)
+![Stats](Screenshots/stats.png)
 
 ## What you can do
 
