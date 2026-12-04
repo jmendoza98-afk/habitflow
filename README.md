@@ -2,7 +2,7 @@
 
 HabitFlow is a habit tracker I built with React. You make a list of habits, pick which days of the week each one should happen, and check them off as you go. The app keeps track of your streaks and shows how consistent you've been.
 
-**Try it here:** https://habitflow-repbnbgwy-jonathans-projects-ecc9a6df.vercel.app/
+**Try it here:** https://habitflow-nine-phi.vercel.app
 
 ![Dashboard](Screenshots/Dashboard.png)
 ![Stats](Screenshots/Stats.png)
