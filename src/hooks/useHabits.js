@@ -21,16 +21,19 @@ function getNextId(habits) {
   return habits.length > 0 ? Math.max(...habits.map(h => h.id)) + 1 : 1
 }
 
-// Count how many days in a row this habit has been completed, starting today.
 export function calcStreak(completions) {
+  // newest day first
+  const days = pastDays(365).reverse()
   let streak = 0
-  const today = new Date()
-  for (let i = 0; i < 365; i++) {
-    const d = new Date(today)
-    d.setDate(d.getDate() - i)
-    const key = d.toISOString().slice(0, 10)
-    if (completions[key]) streak++
-    else break
+  for (let i = 0; i < days.length; i++) {
+    if (completions[days[i]]) {
+      streak++
+    } else if (i === 0) {
+      // today isn't checked off yet, don't kill the streak over that
+      continue
+    } else {
+      break
+    }
   }
   return streak
 }

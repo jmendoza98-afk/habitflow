@@ -64,7 +64,7 @@ All the logic lives in `src/hooks/useHabits.js`.
 
 ### A bug I ran into
 
-My first version put completed habits on the wrong day in the chart. The cause was `toISOString()`, which gives the date in UTC, not your local time. Depending on the time of day, "today" could land on tomorrow's date. I fixed it by building the date string from the local year, month, and day instead.
+My first version put completed habits on the wrong day in the chart. The cause was `toISOString()`, which gives the date in UTC, not your local time. Depending on the time of day, "today" could land on tomorrow's date. Still working on issue.
 
 ## Limitations
 
