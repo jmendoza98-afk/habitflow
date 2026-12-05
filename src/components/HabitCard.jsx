@@ -9,13 +9,12 @@ const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function HabitCard({ habit, today, onToggle, onToggleDay, onDelete }) {
   const [isStatsOpen, setIsStatsOpen] = useState(false)
-
+  const last7 = pastDays(7)
   const { completions, color: habitColor, emoji, name, description, scheduledDays = [] } = habit
   const color = COLOR_MAP[habitColor]
   const isCompleteToday = Boolean(completions[today])
   const streak = calcStreak(completions)
   const completionRate = calcRate(completions)
-  const recentDays = pastDays(7)
   const hasDescription = Boolean(description)
   const hasScheduledDays = scheduledDays.length > 0
 
