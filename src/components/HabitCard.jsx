@@ -5,6 +5,7 @@ import { HabitStats } from './HabitStats'
 import styles from './HabitCard.module.css'
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 export function HabitCard({ habit, today, onToggle, onToggleDay, onDelete }) {
   const [isStatsOpen, setIsStatsOpen] = useState(false)
@@ -66,15 +67,18 @@ export function HabitCard({ habit, today, onToggle, onToggleDay, onDelete }) {
         )}
 
         <div className={styles.dots}>
-          {recentDays.map(day => (
+            {last7.map(d => (
+              <div key={d} className={styles.dotCol} onClick={() => onToggleDay(habit.id, d)}>
             <div
-              key={day}
-              className={`${styles.dot} ${completions[day] ? styles.dotFilled : ''} ${styles.dotClickable}`}
-              title={day}
-              onClick={() => onToggleDay(habit.id, day)}
-            />
-          ))}
-        </div>
+              className={`${styles.dot} ${habit.completions[d] ? styles.dotFilled : ''} ${styles.dotClickable}`}
+           title={d}
+             />
+             <span className={`${styles.dotLabel} ${d === today ? styles.dotLabelToday : ''}`}>
+              {DAY_NAMES[new Date(d + 'T12:00:00').getDay()]}
+            </span>
+            </div>
+              ))}
+          </div>
 
         <div className={styles.stats}>
           <div className={styles.stat}>
